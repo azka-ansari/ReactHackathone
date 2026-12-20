@@ -11,43 +11,26 @@ const Login = () => {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [error, setError] = useState('')
-    const [loading, setLoading] = useState(false)
 
-    const handleLogin = async (e) => {
+    const handleLogin = (e) => {
         e.preventDefault()
         setError('')
-        setLoading(true)
 
-        const { data, error } = await login(email, password)
+        const { data, error } = login(email, password)
 
         if (error) {
             setError(error.message)
-            setLoading(false)
             return
         }
 
-        const { data: profile } = await import('../../lib/supabase')
-            .then(({ supabase }) =>
-                supabase
-                    .from('profiles')
-                    .select('role')
-                    .eq('id', data.user.id)
-                    .single()
-            )
-
-        setLoading(false)
-
-        if (!profile) {
-            setError('Profile not found. Please contact admin.')
-            return
-        }
-
-        if (profile.role === 'customer') {
+        if (data.user.role === 'customer') {
             navigate('/customer/dashboard')
-        } else if (profile.role === 'dentist') {
+        } else if (data.user.role === 'dentist') {
             navigate('/dentist/dashboard')
-        } else if (profile.role === 'admin') {
+        } else if (data.user.role === 'admin') {
             navigate('/admin/dashboard')
+        } else {
+            setError('Invalid user role')
         }
     }
 
@@ -100,10 +83,9 @@ const Login = () => {
 
                     <button
                         type="submit"
-                        disabled={loading}
-                        className="w-full bg-[#203850] text-white py-3 rounded-lg mt-6 font-semibold hover:bg-[#314c68] transition disabled:opacity-50"
+                        className="w-full bg-[#203850] text-white py-3 rounded-lg mt-6 font-semibold hover:bg-[#314c68] transition"
                     >
-                        {loading ? 'Logging in...' : 'Login'}
+                        Login
                     </button>
 
                 </form>

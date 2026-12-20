@@ -17,7 +17,7 @@ const Signup = () => {
     const [message, setMessage] = useState('')
     const [loading, setLoading] = useState(false)
 
-    const handleSignup = async (e) => {
+    const handleSignup = (e) => {
         e.preventDefault()
         setError('')
         setMessage('')
@@ -34,12 +34,7 @@ const Signup = () => {
 
         setLoading(true)
 
-        const { data, error } = await signup(
-            name,
-            email,
-            password,
-            role
-        )
+        const { error } = signup(name, email, password, role)
 
         setLoading(false)
 
@@ -50,42 +45,40 @@ const Signup = () => {
 
         if (role === 'dentist') {
             setMessage('Registration submitted! Your account is pending admin approval.')
-        } else if (data.session) {
-            navigate('/customer/dashboard')
         } else {
-            setMessage('Account created! Please verify your email before logging in.')
+            setMessage('Account created successfully! Please login.')
         }
     }
 
     return (
         <section className="min-h-screen bg-[#e4e1d0] flex items-center justify-center px-5 py-28">
 
-            <div className="bg-white w-full max-w-lg p-8 rounded-2xl shadow-xl">
+            <div className="bg-white w-full max-w-md p-8 rounded-2xl shadow-xl">
 
                 <h1 className="text-3xl font-bold text-[#203850] text-center">
                     Create Account
                 </h1>
 
                 <p className="text-gray-500 text-center mt-2">
-                    Join  Dental Care
+                    Register for Sahulat Dental
                 </p>
 
                 <form onSubmit={handleSignup} className="mt-8">
 
-                    <label className="block font-semibold text-[#203850] mb-2">
+                    <label className="block text-[#203850] font-semibold mb-2">
                         Full Name
                     </label>
 
                     <input
                         type="text"
-                        placeholder="Enter your full name"
+                        placeholder="Enter your name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         required
                         className="w-full border border-gray-300 rounded-lg px-4 py-3 mb-5 outline-none focus:border-[#203850]"
                     />
 
-                    <label className="block font-semibold text-[#203850] mb-2">
+                    <label className="block text-[#203850] font-semibold mb-2">
                         Email Address
                     </label>
 
@@ -98,7 +91,7 @@ const Signup = () => {
                         className="w-full border border-gray-300 rounded-lg px-4 py-3 mb-5 outline-none focus:border-[#203850]"
                     />
 
-                    <label className="block font-semibold text-[#203850] mb-2">
+                    <label className="block text-[#203850] font-semibold mb-2">
                         Password
                     </label>
 
@@ -111,7 +104,7 @@ const Signup = () => {
                         className="w-full border border-gray-300 rounded-lg px-4 py-3 mb-5 outline-none focus:border-[#203850]"
                     />
 
-                    <label className="block font-semibold text-[#203850] mb-2">
+                    <label className="block text-[#203850] font-semibold mb-2">
                         Confirm Password
                     </label>
 
@@ -124,8 +117,8 @@ const Signup = () => {
                         className="w-full border border-gray-300 rounded-lg px-4 py-3 mb-5 outline-none focus:border-[#203850]"
                     />
 
-                    <label className="block font-semibold text-[#203850] mb-2">
-                        Account Type
+                    <label className="block text-[#203850] font-semibold mb-2">
+                        Select Role
                     </label>
 
                     <select
@@ -133,18 +126,18 @@ const Signup = () => {
                         onChange={(e) => setRole(e.target.value)}
                         className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-[#203850]"
                     >
-                        <option value="customer">Patient / Customer</option>
-                        <option value="dentist">Dentist / Service Provider</option>
+                        <option value="customer">Customer</option>
+                        <option value="dentist">Dentist</option>
                     </select>
 
                     {error && (
-                        <p className="text-red-600 text-sm mt-3">
+                        <p className="text-red-600 text-sm mt-4">
                             {error}
                         </p>
                     )}
 
                     {message && (
-                        <p className="text-green-700 text-sm mt-3">
+                        <p className="text-green-700 text-sm mt-4">
                             {message}
                         </p>
                     )}
