@@ -4,6 +4,46 @@ import { Link } from 'react-router-dom'
 import thooth from '../assets/thooth.png'
 
 const HeroSection = () => {
+    const galleryData = [
+        {
+            title: "Teeth Whitening",
+            description: "Whitening - 1 visit",
+            before: "https://brightsmileclinic.infinityfree.me/wp-content/uploads/2026/12/IMG-20261211-WA2264-600x450.jpg",
+            after: "https://brightsmileclinic.infinityfree.me/wp-content/uploads/2026/12/IMG-20261211-WA8182-600x450.jpg"
+        },
+        {
+            title: "Braces / Aligners",
+            description: "Aligners - 12 months",
+            before: "https://brightsmileclinic.infinityfree.me/wp-content/uploads/2026/12/IMG-20261211-WA5026-600x450.jpg",
+            after: "https://brightsmileclinic.infinityfree.me/wp-content/uploads/2026/12/IMG-20261211-WA8164-600x450.jpg"
+        },
+        {
+            title: "Smile Makeover",
+            description: "Cleaning, whitening and fillings",
+            before: "https://brightsmileclinic.infinityfree.me/wp-content/uploads/2026/12/IMG-20261211-WA9112-600x450.jpg",
+            after: "https://brightsmileclinic.infinityfree.me/wp-content/uploads/2026/12/IMG-20261211-WA2620-600x450.jpg"
+        },
+        {
+            title: "Dental Implants",
+            description: "Implant and crown",
+            before: "https://brightsmileclinic.infinityfree.me/wp-content/uploads/2026/12/IMG-20261211-WA8912-600x450.jpg",
+            after: "https://brightsmileclinic.infinityfree.me/wp-content/uploads/2026/12/IMG-20261211-WA3878-600x450.jpg"
+        },
+        {
+            title: "Teeth Cleaning",
+            description: "Scaling and polishing ",
+            before: "https://brightsmileclinic.infinityfree.me/wp-content/uploads/2026/12/IMG-20261211-WA2640-600x450.jpg",
+            after: "https://brightsmileclinic.infinityfree.me/wp-content/uploads/2026/12/IMG-20261211-WA7038-600x450.jpg"
+        },
+        {
+            title: "Kids Smile",
+            description: "Sealants and fluoride",
+            before: "https://brightsmileclinic.infinityfree.me/wp-content/uploads/2026/12/IMG-20261211-WA6643-1-600x450.jpg",
+            after: "https://brightsmileclinic.infinityfree.me/wp-content/uploads/2026/12/IMG-20261211-WA0202-600x450.jpg"
+        },
+    ]
+
+
 
     const programs = [
         {
@@ -68,6 +108,81 @@ const HeroSection = () => {
 
                         </div>
 
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section className="bg-white px-6 py-16">
+
+                <div className="max-w-7xl mx-auto">
+
+                    <div className="text-center mb-12">
+                        <h1 className="text-3xl md:text-4xl font-bold text-[#2196c8] mb-4">
+                            Smile Gallery
+                        </h1>
+
+                        <div className="w-60 h-[2px] bg-[#00c5c9] mx-auto mb-5"></div>
+
+                        <p className="text-lg leading-8 text-[#222]">
+                            See the difference our treatments can make.
+                        </p>
+                    </div>
+
+                    <div className="max-w-5xl mx-auto">
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+
+                            {galleryData.map((item, index) => (
+                                <div
+                                    key={index}
+                                    className="bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-md hover:shadow-xl transition-all duration-300"
+                                >
+
+                                    <div className="grid grid-cols-2">
+
+                                        <div className="relative">
+                                            <img
+                                                src={item.before}
+                                                alt="Before treatment"
+                                                className="w-full h-48 object-cover"
+                                            />
+
+                                            <span className="absolute top-3 left-3 bg-[#203850] text-white text-xs font-bold px-3 py-2 rounded-full">
+                                                Before
+                                            </span>
+                                        </div>
+
+                                        <div className="relative">
+                                            <img
+                                                src={item.after}
+                                                alt="After treatment"
+                                                className="w-full h-48 object-cover"
+                                            />
+
+                                            <span className="absolute top-3 left-3 bg-blue-500 text-white text-xs font-bold px-3 py-2 rounded-full">
+                                                After
+                                            </span>
+                                        </div>
+
+                                    </div>
+
+                                    <div className="p-5 text-left">
+                                        <h2 className="text-xl font-bold text-[#14549b] mb-1">
+                                            {item.title}
+                                        </h2>
+
+                                        <p className="text-gray-600 text-sm">
+                                            {item.description} (demo)
+                                        </p>
+                                    </div>
+
+                                </div>
+                            ))}
+
+                        </div>
                     </div>
 
                 </div>

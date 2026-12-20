@@ -12,21 +12,21 @@ const AboutSection = () => {
             service: "Dental Treatment",
             review: "My experience was amazing. The doctors were very friendly and explained everything clearly. I am very happy with my treatment.",
             rating: 5,
-            image: "https://i.pravatar.cc/150?img=47"
+            image: "https://brightsmileclinic.infinityfree.me/wp-content/uploads/2026/12/dr-sara-600x750.jpg"
         },
         {
             name: "Ahmed Ali",
             service: "Teeth Whitening",
             review: "The clinic provides excellent dental care. The staff was professional and the treatment process was very comfortable.",
             rating: 5,
-            image: "https://i.pravatar.cc/150?img=12"
+            image: "https://brightsmileclinic.infinityfree.me/wp-content/uploads/2026/12/dr-ali-600x750.jpg"
         },
         {
             name: "Fatima Noor",
             service: "Cleani    ng Services",
             review: "I had a wonderful experience. The specialists were professional and the overall environment was clean and welcoming.",
             rating: 5,
-            image: "https://i.pravatar.cc/150?img=44"
+            image: "https://brightsmileclinic.infinityfree.me/wp-content/uploads/2026/12/dr-maria-600x750.jpg"
         }
     ]
 
@@ -210,8 +210,63 @@ const AboutSection = () => {
 
             </section>
 
+            <section className="bg-[#e4e1d0] py-24 px-5">
 
-           
+                <div className="max-w-7xl mx-auto">
+                    <div className="text-center mb-16">
+                        <p className="text-[#203850] font-semibold">
+                            WHAT OUR PATIENTS SAY
+                        </p>
+
+                        <h2 className="text-5xl font-bold text-[#203850] mt-3">
+                            Patient Reviews
+                        </h2>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                        {reviews.map((item, index) => {
+                          return(
+                              <div key={index} className="bg-white p-8 rounded-2xl shadow-lg">
+
+                                <div className="flex items-center gap-4">
+                                    <img src={item.image}
+                                        alt={item.name}
+                                        className="w-16 h-16 rounded-full object-cover"
+                                    />
+
+                                    <div>
+                                        <h3 className="font-bold text-[#203850] text-lg">
+                                            {item.name}
+                                        </h3>
+
+                                        <p className="text-gray-500 text-sm">
+                                            {item.service}
+                                        </p>
+                                    </div>
+                                </div>
+                                <p className="text-yellow-500 text-xl mt-5">
+                                    {"★".repeat(item.rating)}
+                                </p>
+
+                                <p className="text-gray-700 mt-4 leading-7">
+                                    {item.review}
+                                </p>
+
+
+
+                            </div>
+                          )
+                        })}
+
+
+
+
+                    </div>
+
+                </div>
+            </section>
+
         </>
     )
 }
